@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HEIST AI — Fintech Future Courses</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      color: #0a0f1a;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background:
+        linear-gradient(180deg, #f8fafc 0%, #eef2ff 40%, #e2e8f0 100%),
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.9) 0%, rgba(246, 247, 251, 0.97) 45%, rgba(232, 237, 247, 0.85) 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+    h1, h2 {
+      letter-spacing: -0.06em;
+      text-transform: uppercase;
+      color: #0a0f1a;
+      font-weight: 600;
+    }
+    .hero-title {
+      font-size: clamp(2.4rem, 8vw, 5.5rem) !important;
+      white-space: normal !important;
+      word-break: break-word !important;
+      line-height: 1.1 !important;
+      max-width: 100% !important;
+    }
+    
+    h3 {
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+      color: #0a0f1a;
+      font-weight: 600;
+    }
+    .mono-label {
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #4b5563;
+      font-weight: 500;
+    }
+    .gradient {
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      filter: blur(150px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .gradient-indigo {
+      top: -120px;
+      left: -120px;
+      background: #6366F1;
+      opacity: 0.15;
+    }
+    .gradient-burgundy {
+      bottom: -120px;
+      right: -120px;
+      background: #881337;
+      opacity: 0.10;
+    }
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+      background-size: 120px 120px;
+      opacity: 0.04;
+      mix-blend-mode: soft-light;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIj48ZmlsdGVyIGlkPSJuIiB4PSIwIiB5PSIwIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9IjAuNzUiIHN0aXRjaFRpbGVzPSJzdGl0Y2giIHR5cGU9ImZyYWN0YWxOb2lzZSIvPjwvZmlsdGVyPjxwYXRoIGQ9Ik0wIDBoNDAwdjQwMEgweiIgZmlsdGVyPSJ1cmwoI24pIiBmaWxsPSIjRkZGIiBmaWxsLW9wYWNpdHk9IjAuMDUiLz48L3N2Zz4=');
+      background-size: 320px 320px;
+      opacity: 0.05;
+      mix-blend-mode: overlay;
+      z-index: 50;
+      pointer-events: none;
+    }
+    .glass-panel {
+      backdrop-filter: blur(32px) saturate(180%);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.04),
+        0 25px 80px -35px rgba(99, 102, 241, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+    header nav a {
+      transition: color 0.3s ease;
+    }
+    .hero-section {
+      padding-top: clamp(7rem, 12vh, 10rem);
+      padding-bottom: clamp(3rem, 7vh, 6rem);
+    }
+    .hero-layout {
+      display: flex;
+      align-items: flex-start;
+      gap: clamp(2rem, 4vw, 4rem);
+    }
+    .hero-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: clamp(420px, 58vh, 640px);
+      overflow: visible;
+      pointer-events: auto;
+      z-index: 1;
+      margin-top: 1rem;
+      transform: translateX(135px);
+      margin-left: auto;
+    }
+    #hero-3d {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+    .hero-pill {
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      font-size: 0.6rem !important;
+      letter-spacing: 0.25em !important;
+      text-transform: uppercase;
+      padding: 0.5rem 0.9rem !important;
+      border-radius: 999px;
+      border: none;
+      background: rgba(15, 23, 42, 0.04);
+      backdrop-filter: blur(14px);
+      color: #0F172A;
+      opacity: 0.55;
+      pointer-events: none;
+      white-space: nowrap !important;
+    }
+
+    /* MEDIA PLAYER STYLES */
+    .media-player-container {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto 3rem;
+      border-radius: 32px;
+      overflow: hidden;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+      backdrop-filter: blur(48px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 
+        0 10px 30px -10px rgba(0,0,0,0.1),
+        0 30px 60px -15px rgba(136,19,55,0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.15),
+        inset 0 -15px 30px -10px rgba(136,19,55,0.15);
+    }
+
+    .media-player-container::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 20%, rgba(136,19,55,0.35), transparent 70%);
+      opacity: 0.45;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .media-player-container::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -80px;
+      width: 85%;
+      height: 220px;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(136,19,55,0.4) 0%, transparent 70%);
+      opacity: 0.7;
+      filter: blur(60px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .media-player-header {
+      position: relative;
+      z-index: 1;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .media-player-title {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .media-player-label {
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #881337;
+      font-weight: 600;
+    }
+
+    .media-player-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    .media-player-wrapper {
+      position: relative;
+      z-index: 1;
+      aspect-ratio: 1988 / 1080;
+      background: #0f172a;
+      overflow: hidden;
+    }
+
+    .media-player-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-player-poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      transition: opacity 0.4s ease;
+      cursor: pointer;
+    }
+
+    .media-player-poster.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .media-player-play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(136, 19, 55, 0.9);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 40px -10px rgba(136, 19, 55, 0.6);
+    }
+
+    .media-player-play-btn:hover {
+      transform: translate(-50%, -50%) scale(1.1);
+      background: rgba(136, 19, 55, 1);
+      box-shadow: 0 15px 50px -10px rgba(136, 19, 55, 0.8);
+    }
+
+    .media-player-play-btn.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .media-player-play-btn svg {
+      width: 32px;
+      height: 32px;
+      fill: white;
+      margin-left: 4px;
+    }
+
+    .media-player-controls {
+      position: relative;
+      z-index: 1;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(255, 255, 255, 0.3);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .control-btn {
+      width: auto;
+      height: auto;
+      padding: 0.5rem;
+      border-radius: 0;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .control-btn:hover {
+      opacity: 0.7;
+    }
+
+    .control-btn svg {
+      width: 24px;
+      height: 24px;
+      fill: #881337;
+    }
+
+    .progress-bar-container {
+      flex: 1;
+      height: 6px;
+      background: rgba(136, 19, 55, 0.15);
+      border-radius: 3px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #881337, #be123c);
+      border-radius: 3px;
+      transition: width 0.1s linear;
+    }
+
+    .time-display {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: #64748b;
+      min-width: 90px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .volume-control {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .volume-slider {
+      width: 80px;
+      height: 4px;
+      background: rgba(136, 19, 55, 0.15);
+      border-radius: 2px;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px;
+      height: 12px;
+      background: #881337;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .volume-slider::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      background: #881337;
+      border-radius: 50%;
+      cursor: pointer;
+      border: none;
+    }
+
+    .course-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 1.5rem;
+      padding: 2.25rem;
+      border-radius: 32px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+      backdrop-filter: blur(48px) saturate(200%);
+      cursor: pointer;
+      overflow: hidden;
+      min-height: 320px;
+      transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      box-shadow: 
+        0 10px 30px -10px rgba(0,0,0,0.1),
+        0 30px 60px -15px var(--accent-glow, rgba(99,102,241,0.25)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.15),
+        inset 0 -15px 30px -10px var(--accent-glow, rgba(99,102,241,0.15));
+    }
+    .course-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 20%, var(--accent-color, rgba(99,102,241,0.35)), transparent 70%);
+      opacity: 0.45;
+      z-index: 0;
+    }
+    .course-card::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -80px;
+      width: 85%;
+      height: 220px;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, var(--accent-glow, rgba(99,102,241,0.4)) 0%, transparent 70%);
+      opacity: 0.7;
+      filter: blur(60px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .course-card:hover {
+      transform: translateY(-10px) scale(1.01);
+      border-color: rgba(255, 255, 255, 0.8);
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.08) 100%);
+      box-shadow: 
+        0 20px 50px -10px rgba(0,0,0,0.15),
+        0 40px 80px -20px var(--accent-glow, rgba(99,102,241,0.5)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.3),
+        inset 0 -20px 40px -10px var(--accent-glow, rgba(99,102,241,0.4));
+    }
+    .course-card.active {
+      border-color: rgba(255, 255, 255, 0.95);
+      filter: drop-shadow(0 90px 180px var(--accent-glow, rgba(99,102,241,0.6)));
+    }
+    .course-card > * {
+      position: relative;
+      z-index: 1;
+    }
+    .course-card h3 {
+      font-size: 1.35rem;
+      line-height: 1.2;
+      font-weight: 600;
+      color: #0f172a;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .course-card p {
+      color: #475569;
+      font-size: 1rem;
+      font-weight: 400;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .course-card .card-cta {
+      margin-top: auto;
+      padding-top: 2rem !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: #475569;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+    }
+    
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.33vh 7vw;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+      overflow: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-overlay .modal-shell {
+      backdrop-filter: blur(42px) saturate(200%);
+      -webkit-backdrop-filter: blur(42px) saturate(200%);
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 
+        0 0 60px -10px var(--accent-glow, rgba(99, 102, 241, 0.5)),
+        0 0 120px -20px var(--accent-glow, rgba(99, 102, 241, 0.4)),
+        0 70px 200px -80px rgba(15, 23, 42, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      width: 100%;
+      max-width: 520px;
+      max-height: 95vh;
+      border-radius: 24px;
+      transform: translateY(30px) scale(0.97);
+      opacity: 0;
+      transition: transform 0.55s cubic-bezier(0.16, 0.67, 0.4, 1), opacity 0.55s ease, box-shadow 0.55s ease;
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-overlay.active .modal-shell {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    
+    .modal-grid {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+    
+    .modal-image-section {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #0f172a;
+      flex-shrink: 0;
+    }
+    
+    .modal-image-section img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: opacity 0.4s ease;
+      cursor: pointer;
+    }
+    
+    .carousel-dots {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      z-index: 10;
+    }
+    
+    .carousel-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      padding: 0;
+    }
+    
+    .carousel-dot:hover {
+      background: rgba(255, 255, 255, 0.7);
+    }
+    
+    .carousel-dot.active {
+      background: rgba(255, 255, 255, 1);
+      transform: scale(1.3);
+    }
+    
+    .carousel-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(10px);
+      color: rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 15;
+      opacity: 0;
+    }
+    
+    .modal-image-section:hover .carousel-nav {
+      opacity: 1;
+    }
+    
+    .carousel-nav:hover {
+      background: rgba(0, 0, 0, 0.4);
+      color: white;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    
+    .carousel-nav.prev {
+      left: 0.75rem;
+    }
+    
+    .carousel-nav.next {
+      right: 0.75rem;
+    }
+    
+    .carousel-nav svg {
+      width: 16px;
+      height: 16px;
+    }
+    
+    .modal-content-section {
+      padding: 1.25rem 1.5rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex: 1;
+      overflow-y: auto;
+      min-height: 0;
+      background: rgba(255, 255, 255, 0.3);
+    }
+    
+    .modal-close-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(10px);
+      color: rgba(255, 255, 255, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 20;
+    }
+    
+    .modal-close-btn:hover {
+      background: rgba(0, 0, 0, 0.4);
+      color: white;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    
+    .modal-close-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+    
+    .modal-header {
+      border-left: 3px solid var(--accent, #6366F1);
+      padding-left: 1rem;
+    }
+    
+    .modal-header .label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 0.25rem;
+    }
+    
+    .modal-header h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+    
+    .modal-description {
+      color: #64748b;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+    
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.65rem;
+      background: rgba(248, 250, 252, 0.6);
+      backdrop-filter: blur(10px);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      transition: all 0.3s ease;
+    }
+    
+    .feature-item:hover {
+      background: rgba(248, 250, 252, 0.9);
+      border-color: rgba(255, 255, 255, 0.8);
+    }
+    
+    .feature-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent, #6366F1), var(--accent-light, #818cf8));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.85rem;
+    }
+    
+    .feature-text {
+      font-size: 0.8rem;
+      color: #475569;
+      line-height: 1.3;
+      font-weight: 500;
+    }
+    
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(10px);
+      margin-top: auto;
+      flex-shrink: 0;
+    }
+    
+    .duration-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #64748b;
+      font-weight: 600;
+    }
+    
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 1.2rem;
+      border-radius: 10px;
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: white;
+      background: linear-gradient(135deg, var(--accent, #6366F1), var(--accent-dark, #4f46e5));
+      box-shadow: 
+        0 8px 24px -8px var(--accent-glow, rgba(99, 102, 241, 0.5)),
+        0 2px 8px -2px rgba(0, 0, 0, 0.1);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border: none;
+      cursor: pointer;
+    }
+    
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 
+        0 12px 32px -8px var(--accent-glow, rgba(99, 102, 241, 0.6)),
+        0 4px 12px -2px rgba(0, 0, 0, 0.15);
+    }
+    
+    .cta-button svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.3s ease;
+    }
+    
+    .cta-button:hover svg {
+      transform: translateX(3px);
+    }
+
+    #contact a {
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      --glow: rgba(99, 102, 241, 0.45);
+      box-shadow: 0 30px 90px -40px var(--glow);
+    }
+    #contact a:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 45px 110px -35px var(--glow);
+    }
+
+    .modal-content-section::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .modal-content-section::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.03);
+      border-radius: 10px;
+    }
+
+    .modal-content-section::-webkit-scrollbar-thumb {
+      background: var(--accent, #6366F1);
+      border-radius: 10px;
+    }
+
+    body::-webkit-scrollbar {
+      display: none;
+    }
+
+    .modal-content-section {
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent, #6366F1) rgba(0, 0, 0, 0.05);
+      -ms-overflow-style: auto;
+    }
+
+    .modal-shell,
+    body {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-copy p {
+       max-width: 24rem !important;
+      }
+    }
+    
+    @media (max-width: 1024px) {
+      .hero-canvas-wrap {
+        pointer-events: none;
+        height: 520px;
+        transform: translateX(0);
+      }
+    }
+    
+    /* МОБИЛЬНАЯ ОПТИМИЗАЦИЯ */
+    @media (max-width: 768px) {
+      /* Упрощенные эффекты для производительности */
+      .glass-panel {
+        backdrop-filter: blur(16px);
+        background: rgba(255, 255, 255, 0.85);
+      }
+
+      .hero-pill {
+        backdrop-filter: blur(8px);
+      }
+
+      .course-card {
+        backdrop-filter: blur(24px);
+        transition: all 0.3s ease;
+      }
+
+      .course-card:active {
+        transform: scale(0.98);
+      }
+
+      .media-player-container {
+        backdrop-filter: blur(24px);
+        margin: 0 auto 2rem;
+        border-radius: 24px;
+      }
+
+      .media-player-container::after {
+        filter: blur(40px);
+      }
+
+      .media-player-header {
+        padding: 1rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+
+      .media-player-play-btn {
+        width: 60px;
+        height: 60px;
+      }
+
+      .media-player-play-btn svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .media-player-controls {
+        padding: 0.75rem 1rem;
+        gap: 0.5rem;
+      }
+
+      .control-btn {
+        padding: 0.4rem;
+      }
+
+      .control-btn svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .time-display {
+        font-size: 0.6rem;
+        min-width: 60px;
+      }
+
+      .volume-control {
+        display: none;
+      }
+
+      .modal-overlay {
+        padding: 3.5vh 7vw;
+        backdrop-filter: blur(12px);
+      }
+      
+      .modal-overlay .modal-shell {
+        max-width: none;
+        width: 100%;
+        max-height: 90vh;
+        border-radius: 20px;
+        backdrop-filter: blur(24px);
+      }
+      
+      .modal-grid {
+        flex: 1;
+        min-height: 0;
+        overflow: visible;
+      }
+      
+      .modal-image-section {
+        aspect-ratio: 16 / 9;
+        flex-shrink: 0;
+      }
+      
+      .modal-content-section {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 1.25rem 1.25rem 0.75rem;
+        gap: 0.75rem;
+        min-height: 0;
+        backdrop-filter: blur(8px);
+      }
+      
+      .modal-header {
+        padding: 10px 12px;
+      }
+      
+      .modal-header .label {
+        font-size: 0.55rem;
+      }
+      
+      .modal-header h3 {
+        font-size: 1.35rem;
+        margin-top: 0.2rem;
+      }
+
+      .modal-body {
+        padding: 8px 12px;
+        flex: 1;
+      }
+      
+      .modal-description {
+        font-size: 0.85rem;
+        line-height: 1.5;
+      }
+      
+      .features-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.4rem;
+      }
+      
+      .feature-item {
+        padding: 0.5rem;
+        gap: 0.4rem;
+        backdrop-filter: blur(6px);
+      }
+      
+      .feature-icon {
+        width: 26px;
+        height: 26px;
+        font-size: 0.75rem;
+        flex-shrink: 0;
+      }
+      
+      .feature-text {
+        font-size: 0.7rem;
+        line-height: 1.25;
+      }
+      
+      .modal-footer {
+        padding: 0.75rem 1.25rem;
+        flex-direction: row;
+        gap: 0.5rem;
+        backdrop-filter: blur(8px);
+      }
+      
+      .cta-button {
+        padding: 0.65rem 1rem;
+        font-size: 0.6rem;
+      }
+      
+      .duration-badge {
+        font-size: 0.55rem;
+      }
+      
+      .carousel-nav {
+        opacity: 0.8;
+        width: 32px;
+        height: 32px;
+        backdrop-filter: blur(6px);
+      }
+      
+      .carousel-nav svg {
+        width: 14px;
+        height: 14px;
+      }
+      
+      .carousel-nav.prev {
+        left: 0.5rem;
+      }
+      
+      .carousel-nav.next {
+        right: 0.5rem;
+      }
+      
+      .modal-close-btn {
+        width: 32px;
+        height: 32px;
+        background: rgba(0, 0, 0, 0.3);
+        top: 0.5rem;
+        right: 0.5rem;
+        backdrop-filter: blur(6px);
+      }
+      
+      .modal-close-btn svg {
+        width: 16px;
+        height: 16px;
+      }
+      
+      .hero-section {
+        padding-top: 120px !important;
+        padding-bottom: 40px !important;
+      }
+      
+      .hero-copy {
+         text-align: center !important;
+         width: 100% !important;
+         padding: 0 1rem !important;
+      }
+  
+      .hero-copy p {
+         text-align: center !important;
+         margin-left: auto !important;
+         margin-right: auto !important;
+         max-width: 100% !important;
+      }
+      
+      .hero-title {
+        font-size: 3.5rem !important;
+        line-height: 0.95 !important;
+        white-space: normal !important;
+        word-break: keep-all !important;
+        text-align: center !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+     }
+      
+      .hero-canvas-wrap {
+        height: 300px !important;
+        margin-top: 2rem;
+        transform: translateX(0);
+        width: 120%;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      
+      .course-card {
+        min-height: 280px;
+        padding: 1.5rem;
+      }
+      
+      .course-card::after {
+        filter: blur(40px);
+      }
+      
+      .hero-layout {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2rem;
+      }
+      
+      .hero-copy .flex {
+         justify-content: center !important;
+      }
+      
+      .hero-canvas-wrap {
+          height: 220px !important;
+          margin-top: 0.5rem;
+          margin-bottom: 0.3rem;
+          width: 100% !important;
+          left: 0 !important;
+          transform: translateX(0) !important;
+          position: relative !important;
+      }
+      
+      header.glass-panel {
+        width: 94% !important;
+        max-width: 94% !important;
+        padding: 12px 20px !important;
+      }
+      
+      header .mono-label {
+        font-size: 0.4rem !important;
+        letter-spacing: 0.25em !important;
+      }
+      
+      header nav {
+        gap: 0.75rem !important;
+      }
+      
+      header nav a {
+        font-size: 0.7rem !important;
+        letter-spacing: 0.15em !important;
+      }
+
+      /* Упрощение фоновых эффектов */
+      .gradient {
+        filter: blur(100px);
+        opacity: 0.1;
+      }
+
+      .noise-overlay {
+        opacity: 0.02;
+      }
+
+      .grid-overlay {
+        opacity: 0.02;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .modal-overlay {
+        padding: 2.5vh 4vw;
+      }
+      
+      .modal-overlay .modal-shell {
+        max-height: 95vh;
+      }
+      
+      .modal-content-section {
+        padding: 1rem 1rem 0.5rem;
+        gap: 0.6rem;
+        min-height: 0;
+      }
+      
+      .modal-header h3 {
+        font-size: 1.2rem;
+      }
+      
+      .modal-description {
+        font-size: 0.8rem;
+      }
+      
+      .features-grid {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+      }
+      
+      .feature-item {
+        padding: 0.45rem;
+        gap: 0.4rem;
+      }
+      
+      .feature-icon {
+        width: 24px;
+        height: 24px;
+        font-size: 0.7rem;
+      }
+      
+      .feature-text {
+        font-size: 0.7rem;
+      }
+      
+      .modal-footer {
+        padding: 0.65rem 1rem;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      
+      .duration-badge {
+        order: 2;
+        font-size: 0.5rem;
+      }
+      
+      .cta-button {
+        order: 1;
+        width: 100%;
+        justify-content: center;
+        padding: 0.6rem;
+        font-size: 0.55rem;
+      }
+      header {
+        transition: opacity 0.4s ease, transform 0.4s ease !important;
+      }
+    }
+
+    /* Отключение анимаций при prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="relative">
+  <div class="gradient gradient-indigo"></div>
+  <div class="gradient gradient-burgundy"></div>
+  <div class="grid-overlay"></div>
+  <div class="noise-overlay"></div>
+
+  <header class="glass-panel fixed top-6 left-1/2 -translate-x-1/2 w-[92%] max-w-5xl z-40 rounded-full px-8 py-4 flex items-center justify-between">
+    <span class="font-semibold mono-label text-slate-400 tracking-[0.3em]">HEIST AI</span>
+    <nav class="flex gap-6 text-xs font-semibold uppercase tracking-[0.35em] text-slate-500">
+      <a href="#courses" class="hover:text-slate-900 transition">Курсы</a>
+      <a href="#contact" class="hover:text-slate-900 transition">Контакты</a>
+    </nav>
+  </header>
+
+  <main class="relative z-10">
+    <section class="hero-section relative overflow-visible">
+      <div class="hero-layout relative max-w-6xl mx-auto flex flex-col lg:flex-row items-start lg:items-center px-6 lg:px-12">
+        <div class="hero-copy relative z-10 space-y-8 w-full lg:w-1/2">
+          <p class="mono-label text-slate-500 tracking-[0.4em] text-[10px]">Fintech Intelligence Studio</p>
+          <h1 class="hero-title tracking-tighter font-black text-gray-1000 mb-10">HEIST AI</h1>
+          <p class="text-lg text-gray-700 max-w-xl leading-relaxed break-words">Элитная академия AI-инженерии для тех, кто строит бизнес, а не ищет работу. Превратите искусственный интеллект в генератор дохода с первого месяца обучения.</p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button class="hero-pill">Enterprise-Level Tech</button>
+            <button class="hero-pill">Revenue First Approach</button>
+          </div>
+        </div>
+        <div class="hero-canvas-wrap w-full lg:w-1/2 order-1 lg:order-2">
+          <canvas id="hero-3d"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="courses" class="py-28 lg:py-36">
+      <div class="w-full max-w-6xl mx-auto px-6 lg:px-12">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
+          <div>
+            <p class="mono-label text-slate-500 tracking-[0.4em] text-[10px]">learning drops</p>
+            <h2 class="tracking-tighter text-4xl sm:text-5xl lg:text-6xl font-semibold mt-4">Программы трансформации</h2>
+          </div>
+          <p class="text-slate-500 max-w-xl">Каждая программа — это продуктовый спринт с фокусом на монетизацию. Выберите курс, чтобы раскрыть детали.</p>
+        </div>
+
+        <div class="media-player-container" id="media-player">
+          <div class="media-player-header">
+            <div class="media-player-title">
+              <span class="media-player-label">Exclusive Preview</span>
+              <span class="media-player-name">Архитектура образовательных продуктов HEIST AI</span>
+            </div>
+          </div>
+          
+          <div class="media-player-wrapper">
+            <img 
+              src="preview.jpg" 
+              alt="Превью видео" 
+              class="media-player-poster" 
+              id="video-poster"
+            >
+            <video 
+              class="media-player-video" 
+              id="main-video"
+              preload="metadata"
+              playsinline
+              webkit-playsinline
+            >
+              <source src="video.mp4" type="video/mp4">
+              Ваш браузер не поддерживает видео.
+            </video>
+            
+            <button class="media-player-play-btn" id="play-btn-overlay">
+              <svg viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </button>
+          </div>
+          
+          <div class="media-player-controls">
+            <button class="control-btn" id="play-pause-btn">
+              <svg viewBox="0 0 24 24" id="play-icon">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              <svg viewBox="0 0 24 24" id="pause-icon" style="display: none;">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+              </svg>
+            </button>
+            
+            <div class="progress-bar-container" id="progress-container">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            
+            <span class="time-display" id="time-display">0:00 / 0:00</span>
+            
+            <div class="volume-control">
+              <button class="control-btn" id="mute-btn">
+                <svg viewBox="0 0 24 24" id="volume-icon">
+                  <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                </svg>
+                <svg viewBox="0 0 24 24" id="mute-icon" style="display: none;">
+                  <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+                </svg>
+              </button>
+              <input type="range" class="volume-slider" id="volume-slider" min="0" max="1" step="0.1" value="1">
+            </div>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <button type="button" class="course-card text-left" data-course="n8n" style="--accent-color:#881337; --accent-glow: rgba(136,19,55,0.45);">
+            <span class="mono-label text-slate-500 tracking-[0.4em] text-[10px]">n8n</span>
+            <h3 class="text-2xl font-semibold mt-4">n8n АВТОМАТИЗАЦИЯ</h3>
+            <p class="text-slate-600 mt-5">Создание ИИ агентов для автоматизации бизнеса.</p>
+            <div class="mt-10 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.4em] text-slate-500">
+              <span>Открыть</span>
+              <span aria-hidden="true">↗</span>
+            </div>
+          </button>
+          <button type="button" class="course-card text-left" data-course="ai-base" style="--accent-color:#4C51BF; --accent-glow: rgba(76,81,191,0.45);">
+            <span class="mono-label text-slate-500 tracking-[0.4em] text-[10px]">AI</span>
+            <h3 class="text-2xl font-semibold mt-4">БАЗА ИИ</h3>
+            <p class="text-slate-600 mt-5">Общие базовые знания по ИИ для заработка.</p>
+            <div class="mt-10 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.4em] text-slate-500">
+              <span>Открыть</span>
+              <span aria-hidden="true">↗</span>
+            </div>
+          </button>
+          <button type="button" class="course-card text-left" data-course="vibe" style="--accent-color:#F97316; --accent-glow: rgba(249,115,22,0.45);">
+            <span class="mono-label text-slate-500 tracking-[0.4em] text-[10px]">CODE</span>
+            <h3 class="text-2xl font-semibold mt-4">ВАЙБКОДИНГ</h3>
+            <p class="text-slate-600 mt-5">Как написать любой код без команды программистов.</p>
+            <div class="mt-10 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.4em] text-slate-500">
+              <span>Открыть</span>
+              <span aria-hidden="true">↗</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="py-20 lg:py-28">
+      <div class="w-full max-w-4xl mx-auto px-6 lg:px-12 text-center">
+        <p class="mono-label text-slate-500 tracking-[0.4em] text-[10px] mb-4">Support</p>
+        <h2 class="tracking-tighter text-3xl sm:text-4xl lg:text-5xl font-semibold mb-8">Остались вопросы?</h2>
+        <a 
+          href="https://t.me/heist_ai_bot" 
+          target="_blank" 
+          class="inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-semibold text-white bg-gradient-to-br from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 transition-all duration-300 shadow-lg hover:shadow-xl text-sm uppercase tracking-wider"
+          style="--glow: rgba(99, 102, 241, 0.45);"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.67-.52.36-.99.53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.37-.49 1.02-.75 4-1.74 6.68-2.88 8.03-3.43 3.82-1.59 4.61-1.87 5.13-1.87.11 0 .37.03.53.16.14.11.18.26.2.37.01.06.03.24.01.38z"/>
+          </svg>
+          Консультация с экспертом HEIST AI
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div id="course-modal" class="modal-overlay">
+    <div class="modal-shell relative">
+      <button id="course-modal-close" class="modal-close-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      
+      <div class="modal-grid" id="modal-content" style="--accent:#6366F1; --accent-light:#818cf8; --accent-dark:#4f46e5; --accent-glow:rgba(99,102,241,0.5);">
+        <div class="modal-image-section">
+          <img id="modal-image" src="" alt="Превью курса">
+          
+          <div class="carousel-dots" id="carousel-dots">
+          </div>
+        </div>
+        
+        <div class="modal-content-section" data-lenis-prevent>
+          <div class="modal-header">
+            <div class="label" id="modal-label">n8n</div>
+            <h3 id="modal-title">АВТОМАТИЗАЦИЯ</h3>
+          </div>
+          
+          <p class="modal-description" id="modal-description">
+            Создайте свою армию цифровых сотрудников. Агенты сами ищут клиентов, обрабатывают заявки и закрывают сделки.
+          </p>
+          
+          <div class="features-grid" id="modal-features">
+          </div>
+        </div>
+        
+        <div class="modal-footer">
+          <div class="duration-badge" id="modal-duration">5 недель интенсив</div>
+          <a href="https://t.me/heist_ai_bot" target="_blank" id="modal-cta" class="cta-button">
+            <span>Начать обучение</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js';
+    import { ImprovedNoise } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/math/ImprovedNoise.js';
+
+    const canvas = document.getElementById('hero-3d');
+    let scene, camera, renderer;
+    const cubeGroup = new THREE.Group();
+    const cubes = [];
+    const nodes = [];
+    const linePairs = [];
+    let connectors;
+    let glowSystem;
+    const clock = new THREE.Clock();
+    const simplex = new ImprovedNoise();
+
+    // Определяем мобильное устройство
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 768;
+
+    function initThree() {
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+      camera.position.set(0, 0, 8);
+
+      renderer = new THREE.WebGLRenderer({ 
+        canvas, 
+        alpha: true, 
+        antialias: !isMobile, // Отключаем антиалиасинг на мобильных
+        powerPreference: isMobile ? 'low-power' : 'high-performance'
+      });
+      
+      // Уменьшаем качество на мобильных
+      renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio, 2));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+      resizeRenderer();
+
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envTexture = pmrem.fromScene(new RoomEnvironment(), 0.06).texture;
+      scene.environment = envTexture;
+      scene.background = null;
+      pmrem.dispose();
+
+      const hemi = new THREE.HemisphereLight(0xe0edff, 0x0f172a, 1);
+      const directional = new THREE.DirectionalLight(0xffffff, 1);
+      directional.position.set(4, 6, 4);
+      const bluePulse = new THREE.PointLight(0x2563eb, isMobile ? 2 : 4, 10);
+      bluePulse.position.set(-2.5, 1.5, 2.5);
+      scene.add(hemi, directional, bluePulse);
+
+      scene.add(cubeGroup);
+      createFloatingArchitecture(envTexture);
+      
+      const lineCountPerNode = new Array(nodes.length).fill(0);
+      const maxLinesPerNode = 3;
+
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const dist = nodes[i].base.distanceTo(nodes[j].base);
+          if (dist < 1.2 && lineCountPerNode[i] < maxLinesPerNode && lineCountPerNode[j] < maxLinesPerNode) {
+            linePairs.push([i, j]);
+            lineCountPerNode[i]++;
+            lineCountPerNode[j]++;
+          }
+        }
+      }
+
+      createGlowParticles();
+      animate();
+      window.addEventListener('resize', onResize);
+    }
+
+    function createFloatingArchitecture(envTexture) {
+      const cubeGeometry = new THREE.BoxGeometry(1, 1, 0.25);
+      const glassMaterial = new THREE.MeshPhysicalMaterial({
+        color: 0x1E293B,
+        transmission: 50,
+        opacity: 1,
+        roughness: 0.2,
+        metalness: 0.84,
+        thickness: 3,
+        envMap: scene.environment,
+        envMapIntensity: isMobile ? 1.2 : 1.6,
+        clearcoat: 1,
+        clearcoatRoughness: 0.05,
+        ior: 1.4,
+        attenuationColor: new THREE.Color(0x0A1128),
+        attenuationDistance: 2.5
+      });
+
+      // Уменьшаем количество узлов на мобильных
+      const nodeCount = isMobile ? 8 : 15;
+      for (let i = 0; i < nodeCount; i++) {
+        const base = randomPointInSphere(1.7);
+        const mesh = new THREE.Mesh(cubeGeometry, glassMaterial.clone());
+        const scale = 0.4 + Math.random() * 0.45;
+        mesh.scale.set(scale, scale * (0.4 + Math.random() * 0.9), scale * (1 + Math.random() * 0.6));
+        mesh.position.copy(base);
+        mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+        cubeGroup.add(mesh);
+        nodes.push({ base, position: base.clone(), offset: Math.random() * 100, mesh });
+        cubes.push(mesh);
+      }
+
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const dist = nodes[i].base.distanceTo(nodes[j].base);
+          if (dist < 1.4) {
+            linePairs.push([i, j]);
+          }
+        }
+      }
+
+      const linePositions = new Float32Array(linePairs.length * 6);
+      const connectorGeometry = new THREE.BufferGeometry();
+      connectorGeometry.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
+      const connectorMaterial = new THREE.LineBasicMaterial({
+        color: 0xD4AF37,
+        transparent: true,
+        opacity: 0.4
+      });
+      connectors = new THREE.LineSegments(connectorGeometry, connectorMaterial);
+      cubeGroup.add(connectors);
+    }
+
+    function createGlowParticles() {
+      // Уменьшаем количество частиц на мобильных
+      const count = isMobile ? 80 : 250;
+      const positions = new Float32Array(count * 3);
+      const speeds = new Float32Array(count);
+      for (let i = 0; i < count; i++) {
+        const point = randomPointInSphere(2);
+        const idx = i * 3;
+        positions[idx] = point.x;
+        positions[idx + 1] = point.y;
+        positions[idx + 2] = point.z;
+        speeds[i] = Math.random() * Math.PI * 2;
+      }
+      const glowGeometry = new THREE.BufferGeometry();
+      glowGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      glowGeometry.setAttribute('speed', new THREE.BufferAttribute(speeds, 1));
+      const glowMaterial = new THREE.PointsMaterial({
+        color: 0x6366F1,
+        size: isMobile ? 0.3 : 0.5,
+        transparent: true,
+        opacity: isMobile ? 0.15 : 0.2,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      });
+      glowSystem = new THREE.Points(glowGeometry, glowMaterial);
+      cubeGroup.add(glowSystem);
+    }
+
+    function randomPointInSphere(radius) {
+      const u = Math.random();
+      const v = Math.random();
+      const theta = 2 * Math.PI * u;
+      const phi = Math.acos(2 * v - 1);
+      const r = radius * Math.cbrt(Math.random());
+      const x = r * Math.sin(phi) * Math.cos(theta);
+      const y = r * Math.sin(phi) * Math.sin(theta);
+      const z = r * Math.cos(phi);
+      return new THREE.Vector3(x, y, z);
+    }
+     
+    function animate() {
+      requestAnimationFrame(animate);
+      const time = clock.getElapsedTime();
+
+      // Упрощаем анимации на мобильных
+      const animationSpeed = isMobile ? 0.5 : 1;
+
+      nodes.forEach((node, idx) => {
+        if (!isMobile) {
+          const nx = simplex.noise(node.base.x + time * 0.2 * animationSpeed, node.base.y, node.base.z) * 0.2;
+          const ny = simplex.noise(node.base.y, node.base.z + time * 0.2 * animationSpeed, node.base.x) * 0.2;
+          const nz = simplex.noise(node.base.z, node.base.x, node.base.y + time * 0.2 * animationSpeed) * 0.2;
+          node.position.set(
+            node.base.x + nx + Math.sin(time * 0.6 * animationSpeed + node.offset) * 0.38,
+            node.base.y + ny + Math.cos(time * 0.7 * animationSpeed + node.offset) * 0.38,
+            node.base.z + nz
+          );
+        } else {
+          // Упрощенная анимация для мобильных
+          node.position.set(
+            node.base.x + Math.sin(time * 0.3 + node.offset) * 0.15,
+            node.base.y + Math.cos(time * 0.3 + node.offset) * 0.15,
+            node.base.z
+          );
+        }
+        node.mesh.position.copy(node.position);
+        node.mesh.rotation.x += 0.005 * animationSpeed;
+        node.mesh.rotation.y += 0.005 * animationSpeed;
+      });
+
+      if (connectors) {
+        const attr = connectors.geometry.attributes.position;
+        linePairs.forEach((pair, idx) => {
+          const start = nodes[pair[0]].position;
+          const end = nodes[pair[1]].position;
+          const offset = idx * 6;
+          attr.array[offset] = start.x;
+          attr.array[offset + 1] = start.y;
+          attr.array[offset + 2] = start.z;
+          attr.array[offset + 3] = end.x;
+          attr.array[offset + 4] = end.y;
+          attr.array[offset + 5] = end.z;
+        });
+        attr.needsUpdate = true;
+        if (!isMobile) {
+          connectors.material.opacity = 0.4 + 0.25 * (Math.sin(time * 2.4 * animationSpeed) + 1) * 0.5;
+        }
+      }
+
+      if (glowSystem && !isMobile) {
+        const posAttr = glowSystem.geometry.attributes.position;
+        const speedAttr = glowSystem.geometry.attributes.speed;
+        for (let i = 0; i < posAttr.array.length; i += 3) {
+          const seed = speedAttr.array[i / 3];
+          posAttr.array[i + 1] += Math.sin(time * 1 * animationSpeed + seed) * 0.002;
+        }
+        glowSystem.material.opacity = 0.5 + 0.4 * (Math.sin(time * 1 * animationSpeed) + 1) * 0.5;
+      }
+
+      cubeGroup.rotation.y += 0.0025 * animationSpeed;
+      if (!isMobile) {
+        cubeGroup.rotation.x = Math.sin(time * 0.25 * animationSpeed) * 0.12;
+      }
+      renderer.render(scene, camera);
+    }
+
+    function resizeRenderer() {
+      if (!renderer) return;
+      const bounds = canvas.parentElement.getBoundingClientRect();
+      renderer.setSize(bounds.width, bounds.height);
+      camera.aspect = bounds.width / bounds.height;
+      camera.updateProjectionMatrix();
+    }
+
+    function updateSceneLayout() {
+      if (!cubeGroup) return;
+      const isDesktop = window.innerWidth >= 1024;
+      cubeGroup.position.x = isDesktop ? 0 : 0;
+    }
+
+    function onResize() {
+      resizeRenderer();
+      updateSceneLayout();
+    }
+
+    initThree();
+
+    // Lenis smooth scroll - отключаем на мобильных для лучшей производительности
+    let lenisInstance = null;
+    function initLenis() {
+      if (!window.Lenis || isMobile) return;
+      lenisInstance = new window.Lenis({
+        duration: 1.2,
+        smoothWheel: true,
+        lerp: 0.08
+      });
+      function raf(time) {
+        lenisInstance.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    }
+    initLenis();
+
+    // MEDIA PLAYER FUNCTIONALITY
+    const video = document.getElementById('main-video');
+    const videoPoster = document.getElementById('video-poster');
+    const playBtnOverlay = document.getElementById('play-btn-overlay');
+    const playPauseBtn = document.getElementById('play-pause-btn');
+    const playIcon = document.getElementById('play-icon');
+    const pauseIcon = document.getElementById('pause-icon');
+    const progressContainer = document.getElementById('progress-container');
+    const progressBar = document.getElementById('progress-bar');
+    const timeDisplay = document.getElementById('time-display');
+    const muteBtn = document.getElementById('mute-btn');
+    const volumeIcon = document.getElementById('volume-icon');
+    const muteIcon = document.getElementById('mute-icon');
+    const volumeSlider = document.getElementById('volume-slider');
+    const mediaPlayerContainer = document.getElementById('media-player');
+
+    // На мобильных не предзагружаем видео
+    if (isMobile) {
+      video.preload = 'none';
+    }
+
+    function formatTime(seconds) {
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function updatePlayPauseIcons() {
+      if (video.paused) {
+        playIcon.style.display = 'block';
+        pauseIcon.style.display = 'none';
+        playBtnOverlay.classList.remove('hidden');
+      } else {
+        playIcon.style.display = 'none';
+        pauseIcon.style.display = 'block';
+        playBtnOverlay.classList.add('hidden');
+      }
+    }
+
+    function togglePlay() {
+      if (video.paused) {
+        videoPoster.classList.add('hidden');
+        video.play();
+      } else {
+        video.pause();
+      }
+      updatePlayPauseIcons();
+    }
+
+    playBtnOverlay.addEventListener('click', togglePlay);
+    videoPoster.addEventListener('click', togglePlay);
+    playPauseBtn.addEventListener('click', togglePlay);
+
+    video.addEventListener('play', updatePlayPauseIcons);
+    video.addEventListener('pause', updatePlayPauseIcons);
+
+    video.addEventListener('timeupdate', () => {
+      const progress = (video.currentTime / video.duration) * 100;
+      progressBar.style.width = `${progress}%`;
+      timeDisplay.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration || 0)}`;
+    });
+
+    video.addEventListener('loadedmetadata', () => {
+      timeDisplay.textContent = `0:00 / ${formatTime(video.duration)}`;
+    });
+
+    progressContainer.addEventListener('click', (e) => {
+      const rect = progressContainer.getBoundingClientRect();
+      const pos = (e.clientX - rect.left) / rect.width;
+      video.currentTime = pos * video.duration;
+    });
+
+    muteBtn.addEventListener('click', () => {
+      video.muted = !video.muted;
+      if (video.muted) {
+        volumeIcon.style.display = 'none';
+        muteIcon.style.display = 'block';
+        volumeSlider.value = 0;
+      } else {
+        volumeIcon.style.display = 'block';
+        muteIcon.style.display = 'none';
+        volumeSlider.value = video.volume;
+      }
+    });
+
+    volumeSlider.addEventListener('input', (e) => {
+      video.volume = e.target.value;
+      video.muted = e.target.value == 0;
+      if (video.muted) {
+        volumeIcon.style.display = 'none';
+        muteIcon.style.display = 'block';
+      } else {
+        volumeIcon.style.display = 'block';
+        muteIcon.style.display = 'none';
+      }
+    });
+
+    video.addEventListener('ended', () => {
+      videoPoster.classList.remove('hidden');
+      playBtnOverlay.classList.remove('hidden');
+      progressBar.style.width = '0%';
+      video.currentTime = 0;
+    });
+
+    // Предзагрузка только на десктопе
+    if (!isMobile) {
+      mediaPlayerContainer.addEventListener('mouseenter', () => {
+        if (video.readyState < 3) {
+          video.load();
+        }
+      }, { once: true });
+    }
+
+    // Course modal functionality
+    const courses = {
+      n8n: {
+        label: 'n8n Advanced',
+        title: 'АВТОМАТИЗАЦИЯ БИЗНЕСА',
+        accent: '#881337',
+        accentLight: '#be123c',
+        accentDark: '#6b0f2b',
+        description: 'Создайте цифровую инфраструктуру корпоративного уровня. Ваши AI-агенты автономно обрабатывают лиды, квалифицируют клиентов и закрывают сделки — без выходных и отпусков. Технологический стек, который используют компании из Fortune 500.',
+        features: [
+          { icon: '⚙️', text: 'Low-code архитектура с GPT-4' },
+          { icon: '🎯', text: 'Автономный поиск клиентов 24/7' },
+          { icon: '🔗', text: 'Интеграция 100+ бизнес-систем' },
+          { icon: '📊', text: 'Production-ready деплой и мониторинг' }
+        ],
+        duration: '2 недели | Интенсив',
+        images: ['n8n1.png', 'n8n4.png', 'n8n5.png', 'n8n6.png', 'n8n2.png', 'n8n7.png', 'n8n3.png'],
+      },
+      'ai-base': {
+        label: 'AI Foundation',
+        title: 'БАЗА ИСКУССТВЕННОГО ИНТЕЛЛЕКТА',
+        accent: '#4C51BF',
+        accentLight: '#6366f1',
+        accentDark: '#3730a3',
+        description: 'Комплексная программа погружения в индустрию искусственного интеллекта. Освойте ключевые модели (GPT-4, Claude, Llama, Mistral), научитесь проектировать AI-решения и монетизировать компетенции. От теории нейросетей до первых платящих клиентов за 4 недели.',
+        features: [
+          { icon: '🧠', text: 'Мастеринг топ-моделей: GPT, Claude, Llama' },
+          { icon: '✍️', text: 'Prompt engineering и fine-tuning' },
+          { icon: '🚀', text: 'Go-to-market стратегии для AI-продуктов' },
+          { icon: '📈', text: 'Data Science и аналитика с ИИ' }
+        ],
+        duration: 'Foundation',
+        images: ['zn1.png', 'zn2.png', 'zn3.png', 'zn4.png', 'zn5.png', 'zn6.png'],
+      },
+      vibe: {
+        label: 'Vibecoding Elite',
+        title: 'ВАЙБКОДИНГ',
+        accent: '#F97316',
+        accentLight: '#FB923C',
+        accentDark: '#EA580C',
+        description: 'Революционная методология разработки для предпринимателей. Создавайте сложные веб-приложения, используя AI как вашу команду программистов. От идеи до работающего продукта на production-серверах за выходные. Без технического бэкграунда.',
+        features: [
+          { icon: '⚡', text: 'Rapid MVP development за 48 часов' },
+          { icon: '🎨', text: 'WebGL, 3D-графика и анимации' },
+          { icon: '🛠️', text: 'Solo Founder стек: от кода до запуска' },
+          { icon: '☁️', text: 'CI/CD и автоматический деплой' }
+        ],
+        duration: 'Creator Mode',
+        images: ['vbk1.png', 'vbk3.png', 'vbk6.png', 'vbk5.png', 'vbk2.png', 'vbk4.png'],
+      }
+    };
+
+    const cards = document.querySelectorAll('.course-card');
+    const modal = document.getElementById('course-modal');
+    const modalClose = document.getElementById('course-modal-close');
+    const modalContent = document.getElementById('modal-content');
+    const modalLabel = document.getElementById('modal-label');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDescription = document.getElementById('modal-description');
+    const modalFeatures = document.getElementById('modal-features');
+    const modalDuration = document.getElementById('modal-duration');
+    const carouselDotsContainer = document.getElementById('carousel-dots');
+    const modalCTA = document.getElementById('modal-cta');
+    const modalImage = document.getElementById('modal-image');
+    const modalShell = document.querySelector('.modal-shell');
+
+    let activeCourse = null;
+    let currentSlide = 0;
+    let autoSlideInterval = null;
+
+    function hexToRgba(hex, alpha = 1) {
+      const sanitized = hex.replace('#', '');
+      const bigint = parseInt(sanitized, 16);
+      const r = (bigint >> 16) & 255;
+      const g = (bigint >> 8) & 255;
+      const b = bigint & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function renderCourse(key) {
+      const data = courses[key];
+      if (!data) return;
+      
+      const glowColor = hexToRgba(data.accent, 0.5);
+      
+      modalContent.style.setProperty('--accent', data.accent);
+      modalContent.style.setProperty('--accent-light', data.accentLight);
+      modalContent.style.setProperty('--accent-dark', data.accentDark);
+      modalContent.style.setProperty('--accent-glow', glowColor);
+      
+      modalShell.style.boxShadow = `
+        0 0 60px -10px ${glowColor},
+        0 0 120px -20px ${hexToRgba(data.accent, 0.4)},
+        0 70px 200px -80px rgba(15, 23, 42, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6)
+      `;
+      
+      modalLabel.textContent = data.label;
+      modalTitle.textContent = data.title;
+      modalDescription.textContent = data.description;
+      modalDuration.textContent = data.duration;
+      
+      modalFeatures.innerHTML = '';
+      data.features.forEach(feature => {
+        const item = document.createElement('div');
+        item.className = 'feature-item';
+        item.innerHTML = `
+          <div class="feature-icon">${feature.icon}</div>
+          <div class="feature-text">${feature.text}</div>
+        `;
+        modalFeatures.appendChild(item);
+      });
+
+      carouselDotsContainer.innerHTML = '';
+      data.images.forEach((_, index) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'carousel-dot' + (index === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', `Слайд ${index + 1}`);
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          currentSlide = index;
+          updateSlide(data);
+          startAutoSlide(data);
+        });
+        carouselDotsContainer.appendChild(dot);
+      });
+
+      currentSlide = 0;
+      updateSlide(data);
+      
+      // Автослайд только на десктопе
+      if (!isMobile) {
+        startAutoSlide(data);
+      }
+    }
+
+    function updateSlide(data) {
+      modalImage.src = data.images[currentSlide];
+      
+      const dots = carouselDotsContainer.querySelectorAll('.carousel-dot');
+      dots.forEach((dot, index) => {
+        dot.classList.toggle('active', index === currentSlide);
+      });
+    }
+
+    function nextSlide(data) {
+      currentSlide = (currentSlide + 1) % data.images.length;
+      updateSlide(data);
+    }
+
+    function startAutoSlide(data) {
+      stopAutoSlide();
+      if (!isMobile) {
+        autoSlideInterval = setInterval(() => {
+          nextSlide(data);
+        }, 4000);
+      }
+    }
+
+    function stopAutoSlide() {
+      if (autoSlideInterval) {
+        clearInterval(autoSlideInterval);
+        autoSlideInterval = null;
+      }
+    }
+
+    const header = document.querySelector('header');
+
+    function openModal(key) {
+      activeCourse = key;
+      renderCourse(key);
+      modal.classList.add('active');
+
+      if (header) {
+        header.style.opacity = '0';
+        header.style.pointerEvents = 'none';
+      }
+      
+      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
+      
+      if (lenisInstance) lenisInstance.stop();
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+ 
+      if (header) {
+        header.style.opacity = '1';
+        header.style.pointerEvents = 'auto';
+      }
+      
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+      document.body.classList.remove('overflow-hidden');
+      
+      cards.forEach(card => card.classList.remove('active'));
+      stopAutoSlide();
+      if (lenisInstance) lenisInstance.start();
+    }
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        const key = card.dataset.course;
+        cards.forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        openModal(key);
+      });
+    });
+
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) {
+        closeModal();
+      }
+    });
+    
+    modalClose.addEventListener('click', closeModal);
+    
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && modal.classList.contains('active')) {
+        closeModal();
+      }
+      if (modal.classList.contains('active') && activeCourse) {
+        const data = courses[activeCourse];
+        if (event.key === 'ArrowLeft') {
+          currentSlide = (currentSlide - 1 + data.images.length) % data.images.length;
+          updateSlide(data);
+          startAutoSlide(data);
+        } else if (event.key === 'ArrowRight') {
+          currentSlide = (currentSlide + 1) % data.images.length;
+          updateSlide(data);
+          startAutoSlide(data);
+        }
+      }
+    });
+
+    modalImage.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!activeCourse) return;
+      const data = courses[activeCourse];
+      currentSlide = (currentSlide + 1) % data.images.length;
+      updateSlide(data);
+      startAutoSlide(data);
+    });
+
+    let touchStartX = 0;
+    modalImage.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+
+    modalImage.addEventListener('touchend', (e) => {
+      if (!activeCourse) return;
+      const touchEndX = e.changedTouches[0].clientX;
+      const deltaX = touchEndX - touchStartX;
+      const data = courses[activeCourse];
+      
+      if (Math.abs(deltaX) > 50) {
+        if (deltaX < 0) {
+          currentSlide = (currentSlide + 1) % data.images.length;
+        } else {
+          currentSlide = (currentSlide - 1 + data.images.length) % data.images.length;
+        }
+        updateSlide(data);
+        startAutoSlide(data);
+      }
+    }, { passive: true });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 100,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
