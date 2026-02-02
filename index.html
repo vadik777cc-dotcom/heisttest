@@ -1471,12 +1471,10 @@
       renderer = new THREE.WebGLRenderer({ 
         canvas, 
         alpha: true, 
-        antialias: !isMobile, // Отключаем антиалиасинг на мобильных
-        powerPreference: isMobile ? 'low-power' : 'high-performance'
+        antialias: true
       });
       
-      // Уменьшаем качество на мобильных
-      renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.15;
@@ -1491,7 +1489,7 @@
       const hemi = new THREE.HemisphereLight(0xe0edff, 0x0f172a, 1);
       const directional = new THREE.DirectionalLight(0xffffff, 1);
       directional.position.set(4, 6, 4);
-      const bluePulse = new THREE.PointLight(0x2563eb, isMobile ? 2 : 4, 10);
+      const bluePulse = new THREE.PointLight(0x2563eb, 4, 10);
       bluePulse.position.set(-2.5, 1.5, 2.5);
       scene.add(hemi, directional, bluePulse);
 
@@ -1527,7 +1525,7 @@
         metalness: 0.84,
         thickness: 3,
         envMap: scene.environment,
-        envMapIntensity: isMobile ? 1.2 : 1.6,
+        envMapIntensity: 1.6,
         clearcoat: 1,
         clearcoatRoughness: 0.05,
         ior: 1.4,
@@ -1535,8 +1533,7 @@
         attenuationDistance: 2.5
       });
 
-      // Уменьшаем количество узлов на мобильных
-      const nodeCount = isMobile ? 8 : 15;
+      const nodeCount = 15;
       for (let i = 0; i < nodeCount; i++) {
         const base = randomPointInSphere(1.7);
         const mesh = new THREE.Mesh(cubeGeometry, glassMaterial.clone());
@@ -1571,8 +1568,7 @@
     }
 
     function createGlowParticles() {
-      // Уменьшаем количество частиц на мобильных
-      const count = isMobile ? 80 : 250;
+      const count = 250;
       const positions = new Float32Array(count * 3);
       const speeds = new Float32Array(count);
       for (let i = 0; i < count; i++) {
@@ -1588,9 +1584,9 @@
       glowGeometry.setAttribute('speed', new THREE.BufferAttribute(speeds, 1));
       const glowMaterial = new THREE.PointsMaterial({
         color: 0x6366F1,
-        size: isMobile ? 0.3 : 0.5,
+        size: 0.5,
         transparent: true,
-        opacity: isMobile ? 0.15 : 0.2,
+        opacity: 0.2,
         depthWrite: false,
         blending: THREE.AdditiveBlending
       });
@@ -1614,30 +1610,18 @@
       requestAnimationFrame(animate);
       const time = clock.getElapsedTime();
 
-      // Упрощаем анимации на мобильных
-      const animationSpeed = isMobile ? 0.5 : 1;
-
       nodes.forEach((node, idx) => {
-        if (!isMobile) {
-          const nx = simplex.noise(node.base.x + time * 0.2 * animationSpeed, node.base.y, node.base.z) * 0.2;
-          const ny = simplex.noise(node.base.y, node.base.z + time * 0.2 * animationSpeed, node.base.x) * 0.2;
-          const nz = simplex.noise(node.base.z, node.base.x, node.base.y + time * 0.2 * animationSpeed) * 0.2;
-          node.position.set(
-            node.base.x + nx + Math.sin(time * 0.6 * animationSpeed + node.offset) * 0.38,
-            node.base.y + ny + Math.cos(time * 0.7 * animationSpeed + node.offset) * 0.38,
-            node.base.z + nz
-          );
-        } else {
-          // Упрощенная анимация для мобильных
-          node.position.set(
-            node.base.x + Math.sin(time * 0.3 + node.offset) * 0.15,
-            node.base.y + Math.cos(time * 0.3 + node.offset) * 0.15,
-            node.base.z
-          );
-        }
+        const nx = simplex.noise(node.base.x + time * 0.2, node.base.y, node.base.z) * 0.2;
+        const ny = simplex.noise(node.base.y, node.base.z + time * 0.2, node.base.x) * 0.2;
+        const nz = simplex.noise(node.base.z, node.base.x, node.base.y + time * 0.2) * 0.2;
+        node.position.set(
+          node.base.x + nx + Math.sin(time * 0.6 + node.offset) * 0.38,
+          node.base.y + ny + Math.cos(time * 0.7 + node.offset) * 0.38,
+          node.base.z + nz
+        );
         node.mesh.position.copy(node.position);
-        node.mesh.rotation.x += 0.005 * animationSpeed;
-        node.mesh.rotation.y += 0.005 * animationSpeed;
+        node.mesh.rotation.x += 0.005;
+        node.mesh.rotation.y += 0.005;
       });
 
       if (connectors) {
@@ -1654,25 +1638,21 @@
           attr.array[offset + 5] = end.z;
         });
         attr.needsUpdate = true;
-        if (!isMobile) {
-          connectors.material.opacity = 0.4 + 0.25 * (Math.sin(time * 2.4 * animationSpeed) + 1) * 0.5;
-        }
+        connectors.material.opacity = 0.4 + 0.25 * (Math.sin(time * 2.4) + 1) * 0.5;
       }
 
-      if (glowSystem && !isMobile) {
+      if (glowSystem) {
         const posAttr = glowSystem.geometry.attributes.position;
         const speedAttr = glowSystem.geometry.attributes.speed;
         for (let i = 0; i < posAttr.array.length; i += 3) {
           const seed = speedAttr.array[i / 3];
-          posAttr.array[i + 1] += Math.sin(time * 1 * animationSpeed + seed) * 0.002;
+          posAttr.array[i + 1] += Math.sin(time * 1 + seed) * 0.002;
         }
-        glowSystem.material.opacity = 0.5 + 0.4 * (Math.sin(time * 1 * animationSpeed) + 1) * 0.5;
+        glowSystem.material.opacity = 0.5 + 0.4 * (Math.sin(time * 1) + 1) * 0.5;
       }
 
-      cubeGroup.rotation.y += 0.0025 * animationSpeed;
-      if (!isMobile) {
-        cubeGroup.rotation.x = Math.sin(time * 0.25 * animationSpeed) * 0.12;
-      }
+      cubeGroup.rotation.y += 0.0025;
+      cubeGroup.rotation.x = Math.sin(time * 0.25) * 0.12;
       renderer.render(scene, camera);
     }
 
